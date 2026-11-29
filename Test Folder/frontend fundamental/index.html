@@ -9,7 +9,7 @@
         <title>ITI</title>
         <style></style>  <!-- for style only -inline style-->
         <script src""></script> /*for js script*/ 
-        <link rel="stylesheet" href="">  <!-- add css link to file-->
+        <link rel="stylesheet" href="">  <!-- add css link to file  -- rel for relation-->
     </head>
     <body>
         <p>html is not case sensetive ex p is same as P best practice lower case </p>
@@ -74,7 +74,9 @@
                 <th></th>
                 <th></th>
             </thead>
-            <tbody></tbody>
+            <tbody>
+
+            </tbody>
             <tr>
                 <td bgcolor="red"></td>
                 <td></td>
@@ -86,10 +88,61 @@
         </table>
 
 
+        <!-- table inside a form // form inside a table ??-->
+        <table>
+            <thead>
+                <th colspan="2">Regestration form</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td> th is bold and center unlike td</td>
+                </tr>
+            </tbody>
+        </table>
+        <form action="another.html to send data to" method="get" target="samepage or another to go to"> <!-- use get and tell where to go in action show in url -->
+            <label for="input_id">First name</label> <!-- for in input // id in input  -->
+            <input type="text" id="input_id" required> <!-- required : wont submmit without it-->
+            <input type="password"> 
+            <input type="email" placeholder="Enter your email" value="gfg"> <!-- placeholder gray text  / value: default input --> 
+            <input type="radio" checked> <!-- can choose only one value--> <!-- to connect mulit radio use same name in input -->
+            <input type="checkbox" value="html" >  <!-- can choose multi value / diff id and diff name --> <!-- use value to show -->
+            <input type="number" name="name" min="0" max="150"> <!-- min max -->
+            <input type="range" min="" max=""> <!-- range of num-->
+            <input type="button">
+            <input type="color" width="15" hidden readonly> <!-- readonly show but cannot change  -->
+            <input type="age" width="15">
+            <input type="date" width="15">
+            <input type="datetime" width="15">
+            <input type="tel" pattern="">
+                                <input type="hidden" id="userId" name="userId" value="3487">  
+            <input type="reset">
+            <input type="submit"> 
+            <!--   -->
+             <!-- input tag self closing tag take no input-->
+        </form>
+
+
+        <form action="" method="post"><!-- method:: ways to send data -get send in url as query string  "name=value&name=value&...."
+                                                        -post dont show in url used for sensitive data 
+                                                        input need to have neme to connect with method-->
+
+            <label for="car"></label>
+            <select name="" id="car" multiple>
+                <option value="val">Show</option>
+                <option value=""></option>
+                <option value=""></option>
+            </select>
+        </form>
+
+        
 
 
 
-        <p>inline vs block elments</p>
+
+
+
+
+        <p>inline vs block elments ???</p>
 
         <script src""></script>  <!-- best position for js after reading full file-->
     </body>

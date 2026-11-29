@@ -1,0 +1,28 @@
+/* css cascading style sheet :: named for degree level in styling on elements */
+/* reduce redundancy in html and complexity // seperate between data and style to style multi webpages */
+
+/* selector { property : value; ...} */
+/* selector  -- element name // # id // . class // group selector // pseudo classes selectors // univearsal selector * //  */
+
+/*
+<head> <style> css </style> </head>                            internal
+or new file and connect by <link rel="stylesheet" href="">     external
+<h1 style = " property : value; ... "></h>                     inline
+inline then down up if internal tag under external tag choose external if collision and same priority
+*/
+
+
+/*box model              margin border padding  content (hight width)*/
+h1 {
+    border: width style color;
+    border: 3px dashed red;
+    border: 3px 3px dashed red;
+    border: 3px 3px 3px dashed red;
+    border: 3px 3px 3px 3px dashed red;
+    border-width: 3 3 3 3;
+    margin: 1;
+    margin-top: 1; margin-left: 1; margin-bottom: 1; margin-right: 1;
+    background-color: red;
+    font-size: 1px;
+    color: white;
+}
