@@ -26,3 +26,20 @@ h1 {
     font-size: 1px;
     color: white;
 }
+
+div #id --> choose element inside div has id id
+div#id  --> choose element div has id id
+
+id is unique class can be multi use for many 
+attribute selector (ex element contain src)
+^ start with, $ end with , * contains,   ---> name of class id attribute
+p[class ^=iti]{ }   ---> p with class start with iti   ---> ex itimax or iti
+
+input[type=text]{ }
+
+p:hover {}    -----> order matter 
+p:active {}   ---> hold click 
+p:focus {}    ---> single click or visited 
+
+#id > child --- first child emelent of  id
+#id child  --- all child emelent of  id
