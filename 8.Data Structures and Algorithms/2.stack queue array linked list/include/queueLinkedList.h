@@ -71,8 +71,8 @@ class Queue_LinkedList {
             front = front-> previousNode;
             delete tmp;
             tmp = nullptr;
-            count--;
         }
+        count--;
     }
 
     void display()
