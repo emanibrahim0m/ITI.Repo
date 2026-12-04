@@ -9,14 +9,14 @@ class Tree {
     Node* root;
 
     // search for Node by data
-    Node* getNodeByData(int data) 
+    Node* getNodeByData(int data) const
     {
         Node* nodePtr = root;
         while (nodePtr)
         {
             if (data == nodePtr->data) return nodePtr;
 
-            else if (data > nodePtr->data) 
+            if (data > nodePtr->data) 
                 nodePtr = nodePtr-> rightChild;
 
             else
@@ -26,40 +26,38 @@ class Tree {
     }
 
     // get parent knowing data of child
-    Node* getParent(int data) 
-    {
-        Node* current = getNodeByData(data);
-        if (!current || current == root) return nullptr;
-        Node* nodePtr = root;
-        while (nodePtr)
-        {
-            if (nodePtr-> rightChild == current || nodePtr-> leftChild == current) return nodePtr;
+    Node* getParent(int childData) const {
+        Node* parent = nullptr;
+        Node* current = root;
 
-            else 
-            {
-                if (data > nodePtr->data) 
-                    nodePtr = nodePtr-> rightChild;
-                else
-                    nodePtr = nodePtr-> leftChild;
+        while (current) {
+            if (childData == current->data)
+                return parent;
+
+            parent = current;
+            if (childData > current->data) {
+                current = current->rightChild;
+            } else {
+                current = current->leftChild;
             }
         }
+
         return nullptr;
     }
 
     // get last leaf right from a specific node
-    Node* getMaxRight(int data) 
+    Node* getMaxRight(int data) const
     {
         Node* nodePtr = getNodeByData(data);
         if (!nodePtr) return nullptr;
-        while (nodePtr)
+        while (nodePtr-> rightChild)
         {
-            if (!nodePtr-> rightChild) return nodePtr;
-            else nodePtr = nodePtr->rightChild;
+            nodePtr = nodePtr-> rightChild;
         }
         return nodePtr;
     }
 
-    void displayLDRtree(Node *ptr)
+    void displayLDRtree(const Node *ptr) const
     {
         if (!ptr) return;
         
@@ -72,10 +70,8 @@ class Tree {
     
     public:
         // construct tree 
-        Tree()
-        {
-            root = nullptr;
-        }
+        Tree() {root = nullptr;}
+
         Tree(const Tree &copy) = delete;
         Tree& operator=(const Tree &copy) = delete;
 
@@ -109,7 +105,7 @@ class Tree {
         }
         
         // check if node with data exist
-        bool getNodeData(int data) 
+        bool getNodeData(int data) const
         {
             Node* current = getNodeByData(data);
             if (!current) return false;
@@ -117,7 +113,7 @@ class Tree {
         }
 
         // get parent data by child data
-        int getParentData(int data) 
+        int getParentData(int data) const
         {
             Node* current = getParent(data);
             if (!current) return -1;
@@ -125,7 +121,7 @@ class Tree {
         }
 
         // get max right of given data
-        int getMaxRightData(int data) 
+        int getMaxRightData(int data) const
         {
             Node* current = getMaxRight(data);
             if (!current) return -1;
@@ -172,6 +168,7 @@ class Tree {
             else if (!current-> rightChild && !current->leftChild)
             {
                 Node* tmp = getParent(data);
+                if (!tmp) return;
                 if (tmp->leftChild == current)
                     tmp->leftChild = nullptr;
                 else 
@@ -183,7 +180,7 @@ class Tree {
             else
             {
                 Node* tmp = getParent(data);
-                nodePtr = current;
+                if (!tmp) return;
                 
                 if (!current->leftChild)
                 {
@@ -217,21 +214,19 @@ class Tree {
             }
         }
 
-        void display()
+        void display() const
         {
             displayLDRtree(root);
             std::cout << std::endl;
         }
 
-
-
-        int findMax(int one, int two)
+        int findMax(int one, int two) const
         {
             if (one>two) return one;
             else return two;
         }
 
-        int longestDFSpath(Node* ptr)
+        int longestDFSpath(Node* ptr) const
         {
             if (!ptr) return 0;
 
@@ -240,9 +235,9 @@ class Tree {
 
             return 1 + findMax(one, two);
         }
-        int DFS() {return longestDFSpath(root);}
+        int DFS() const {return longestDFSpath(root);}
 
-        int longestBFSpath(Node*ptr)
+        int longestBFSpath(Node*ptr) const
         {
             if (!ptr) return 0;
 
@@ -269,7 +264,7 @@ class Tree {
 
             return level;
         }
-        int BFS() {return longestBFSpath(root);}
+        int BFS() const {return longestBFSpath(root);}
 
 
         void deleteTree(Node* ptr)
@@ -282,11 +277,13 @@ class Tree {
 
                 delete ptr;
                 ptr = nullptr;
+            root = nullptr;
         }
 
         ~Tree() 
         {     
             deleteTree(root); 
+            root = nullptr;
         }
 };
 

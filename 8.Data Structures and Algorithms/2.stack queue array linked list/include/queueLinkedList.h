@@ -18,87 +18,104 @@ class Queue_LinkedList {
 
 
     public:
-        Queue_LinkedList()
+    Queue_LinkedList(const Queue_LinkedList&) = delete;
+    Queue_LinkedList& operator=(const Queue_LinkedList&) = delete;
+
+    Queue_LinkedList()
+    {
+        front = NULL;
+        back = NULL;
+        count = 0;
+    }
+
+    bool isEmpty() const
+    {
+        if (count == 0) return true;
+        else return false;
+    }
+
+    void enQueue(int data)
+    {
+        QueueNode *newNode = new QueueNode(data);
+        if (front == NULL)
         {
-            front = NULL;
-            back = NULL;
-            count = 0;
+            front = newNode;
+            back = newNode;
+            newNode = nullptr;
+        }
+        else
+        {
+            back-> previousNode = newNode;
+            back = newNode;
+            newNode-> previousNode = NULL;
+        }
+        count++;
+    }
+
+    void deQueue()
+    {
+        // if is empty
+        if (isEmpty()) return;
+
+        // if one node
+        if (front == back)
+        {
+            delete front;
+            front = nullptr;
+            back = nullptr;
         }
 
-        bool isEmpty()
-        {
-            if (count == 0) return true;
-            else return false;
-        }
-
-        void enQueue(int data)
-        {
-            QueueNode *newNode = new QueueNode(data);
-            if (front == NULL)
-            {
-                front = newNode;
-                back = newNode;
-                newNode = nullptr;
-            }
-            else
-            {
-                back-> previousNode = newNode;
-                back = newNode;
-                newNode-> previousNode = NULL;
-            }
-            count++;
-        }
-
-        void deQueue()
-        {
-            // if is empty
-            if (isEmpty()) return;
-
-            // if one node
-            else if (front == back)
-            {
-                delete front;
-                front = nullptr;
-                back = nullptr;
-            }
-
-            //else other node
+        //else other node
+        else {
             QueueNode *tmp = front;
             front = front-> previousNode;
             delete tmp;
             tmp = nullptr;
             count--;
         }
+    }
 
-        void display()
+    void display()
+    {
+        QueueNode *tmp = front;
+        while (tmp != NULL)
         {
-            QueueNode *tmp = front;
-            while (tmp != NULL)
-            {
-                std::cout << tmp->data;
-                tmp = tmp-> previousNode;
-            }
-            tmp = nullptr;
+            std::cout << tmp->data;
+            tmp = tmp-> previousNode;
         }
+        tmp = nullptr;
+    }
 
-        int size()
-        {
-            return count;
-        }
+    int size() const
+    {
+        return count;
+    }
 
-        ~Queue_LinkedList()
+    int getFront() const
+    {
+        if (isEmpty()) return -1;
+        return front-> data;
+    }
+
+    int getBack() const
+    {
+        if (isEmpty()) return -1; 
+        return back-> data;
+    }
+
+    ~Queue_LinkedList()
+    {
+        QueueNode *tmp = front;
+        while (tmp != NULL)
         {
-            QueueNode *tmp = front;
-            while (tmp != NULL)
-            {
-                front = front-> previousNode;
-                delete tmp;
-                tmp = front;
-            }
-            front = nullptr;
-            back = nullptr;
-            tmp = nullptr;
+            front = front-> previousNode;
+            delete tmp;
+            tmp = front;
         }
+        front = nullptr;
+        back = nullptr;
+        tmp = nullptr;
+    }
 };
 
 #endif

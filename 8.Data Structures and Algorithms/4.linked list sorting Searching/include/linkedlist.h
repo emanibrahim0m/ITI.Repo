@@ -11,7 +11,7 @@ struct Node
     Node(int x)
     {
         data = x;
-        PreviousNode = NULL;
+        PreviousNode = nullptr;
     }
 };
 
@@ -20,81 +20,87 @@ class LinkedList {
     Node *tail;
 
     public:
-        LinkedList()
+    LinkedList(const LinkedList&) = delete; 
+    LinkedList& operator=(const LinkedList&) = delete;
+
+    LinkedList()
+    {
+        head = nullptr;
+        tail = nullptr;
+    }
+
+    void push(int data)
+    {
+        Node *newNode = new Node(data);
+        newNode->PreviousNode = nullptr;
+        if (!head)
         {
-            head = nullptr;
-            tail = nullptr;
+            head = newNode;
+            tail = newNode;
         }
-
-        LinkedList(const LinkedList&) = delete;
-        LinkedList& operator=(const LinkedList&) = delete;
-
-        void push(int data)
+        else 
         {
-            Node *newNode = new Node(data);
-            newNode->PreviousNode = nullptr;
-            if (!head)
-            {
-                head = newNode;
-                tail = newNode;
-            }
-            else 
-            {
-                newNode-> PreviousNode = head;
-                head = newNode;
-            }
+            newNode-> PreviousNode = head;
+            head = newNode;
         }
- 
-        int size() const
+    }
+
+    int size() const
+    {
+        int counter = 0;
+        Node *tmp = head;
+        while (tmp)
         {
-            int counter = 0;
-            Node *tmp = head;
-            while (tmp)
-            {
-                counter++;
-                tmp = tmp-> PreviousNode;
-            }
-            return counter;
+            counter++;
+            tmp = tmp-> PreviousNode;
         }
+        return counter;
+    }
 
-        void display() 
+    void display() 
+    {
+        Node *tmp = head;
+        while(tmp)
         {
-            Node *tmp = head;
-            while(tmp)
-            {
-                std::cout << tmp->data;
-                tmp = tmp->PreviousNode;
-            }
-            std::cout << std::endl;
+            std::cout << tmp->data;
+            tmp = tmp->PreviousNode;
         }
+        std::cout << std::endl;
+    }
 
-        Node* fNode() const
+    Node* fNode() const
+    {
+        return head;
+    }
+
+    Node* lNode() const
+    {
+        return tail;
+    }
+
+    void swapData(Node *one, Node *two)
+    {
+        if (!one || !two) return;
+
+        int tmp = one-> data;
+        one-> data = two-> data;
+        two-> data = tmp;
+    }
+
+    void clear()
+    {
+        while (head)
         {
-            return head;
+            Node* tmp = head;
+            head = head->PreviousNode;
+            delete tmp;
         }
+        tail = nullptr;
+    }
 
-        Node* lNode() const
-        {
-            return tail;
-        }
-
-        void swapData(Node *one, Node *two)
-        {
-            if (!one || !two) return;
-
-            int tmp = one-> data;
-            one-> data = two-> data;
-            two-> data = tmp;
-        }
-
-        ~LinkedList() {
-            while (head) {
-                Node* tmp = head;
-                head = head-> PreviousNode;
-                delete tmp;
-            }
-            tail = nullptr;
-        }
+    ~LinkedList() {
+        clear();
+    }
 };
 
 #endif

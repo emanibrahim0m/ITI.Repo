@@ -26,6 +26,9 @@ class Queue
 
     Queue() {front = nullptr; rear = nullptr;}
 
+    Queue(const Queue&) = delete;
+    Queue& operator=(const Queue&) = delete;
+
     void enqueue(Node* newNode)
     {
         if (!newNode) return;
@@ -79,6 +82,7 @@ class Queue
             ptr->treeNode = nullptr;
             delete ptr;
         }
+        rear = nullptr;
     }
 };
 

@@ -22,22 +22,21 @@ class DictionaryHashTable {
     int size = 2;
     DictionaryNode** table;
 
-
-    // int hashing(std::string key) {
+    // int hashing(std::string key) const {
     // }
 
-    int hashByLength(std::string key)
+    int hashByLength(std::string key) const
     {
         return key.length() % size;
     }
 
-    int hashByFirstChar(std::string key)
+    int hashByFirstChar(std::string key) const
     {
         if (key.empty()) return 0;
         return static_cast<unsigned char>(key[0]) % size;
     }
 
-    int hashByLec(std::string key)
+    int hashByLec(std::string key) const
     {
         unsigned long int hashValue = 0;
         for (unsigned char c : key) 
@@ -45,7 +44,7 @@ class DictionaryHashTable {
         return hashValue % size;        
     }
     
-    DictionaryNode* searchData(std::string key) {
+    DictionaryNode* searchData(const std::string key) const {
         int index = hashByLec(key);
 
         DictionaryNode* tmp = table[index];
@@ -60,34 +59,39 @@ class DictionaryHashTable {
     public:
     
     DictionaryHashTable(int size) {
-        this-> size = size;
+        if (size <= 0) this-> size = 2;
+        else this-> size = size;
         table = new DictionaryNode* [size];
         for (int i = 0; i < size; i++) {
             table[i] = nullptr;
         }
     }
+    
+    DictionaryHashTable(const DictionaryHashTable&) = delete;
+    DictionaryHashTable& operator=(const DictionaryHashTable&) = delete;
+
 
     void insertData(std::string key, std::string value) {
-        int index = hashByLec(key);
-
+        
         DictionaryNode* oldnode = searchData(key);
         if (oldnode) {oldnode->value = value; return;};
+        
+        int index = hashByLec(key);
 
         DictionaryNode* newNode = new DictionaryNode(key, value);
         if (!table[index]) {table[index] = newNode; return;}
-
 
         newNode-> next = table[index];
         table[index] = newNode;
     }
 
-    void searchDataDisplay(std::string key) {
-        DictionaryNode* found = searchData(key);
+    void searchDataDisplay(const std::string key) const {
+        const DictionaryNode* found = searchData(key);
         if (found) std::cout << found-> value;
         else std::cout << "not Found" << std::endl; 
     }
 
-    void displayData()
+    void displayData() const
     {
         for (int i = 0; i < size; i++)
         {
@@ -102,18 +106,21 @@ class DictionaryHashTable {
         }
     }
 
-    ~DictionaryHashTable(){
+    void clear() {
+        if (!table) return;
         for (int i = 0; i < size; i++) {
             DictionaryNode* tmp = table[i];
-            
-            while(tmp)
-            {
-                DictionaryNode* del  = tmp;
+            while (tmp) {
+                DictionaryNode* del = tmp;
                 tmp = tmp->next;
                 delete del;
             }
             table[i] = nullptr;
         }
+    }
+
+    ~DictionaryHashTable() {
+        clear();
         delete[] table;
         table = nullptr;
     }

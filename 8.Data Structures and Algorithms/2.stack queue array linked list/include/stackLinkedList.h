@@ -17,73 +17,79 @@ class Stack_LinkedList {
 
 
     public:
-        Stack_LinkedList()
-        {
-            top = NULL;
-            count = 0;
-        }
+    Stack_LinkedList(const Stack_LinkedList&) = delete; 
+    Stack_LinkedList& operator=(const Stack_LinkedList&) = delete;
 
-        bool isEmpty()
-        {
-            if (count == 0) return true;
-            else return false;
-        }
+    Stack_LinkedList()
+    {
+        top = NULL;
+        count = 0;
+    }
 
-        void push(int data)
-        {
-            StackNode *newNode = new StackNode(data);
-            if (top == NULL) 
-            {
-                // add first node
-                top = newNode;
-                newNode-> previousNode = NULL;
-                newNode = nullptr;
-            }
-            else 
-            {
-                // add node to top
-                newNode-> previousNode = top;
-                top = newNode;
-            }
-            count++;
-        }
+    bool isEmpty()
+    {
+        if (count == 0) return true;
+        else return false;
+    }
 
-        void pop() 
+    void push(int data)
+    {
+        StackNode *newNode = new StackNode(data);
+        if (top == NULL) 
         {
-            if (isEmpty()) return;
-            StackNode *tmp = top;
-            top = top-> previousNode;
-            delete tmp;
-            tmp = nullptr;
-            count--;
+            // add first node
+            top = newNode;
+            newNode-> previousNode = NULL;
+            newNode = nullptr;
         }
+        else 
+        {
+            // add node to top
+            newNode-> previousNode = top;
+            top = newNode;
+        }
+        count++;
+    }
 
-        void display()
-        {
-            StackNode *tmp = top;
-            while (tmp != NULL)
-            {
-                std::cout << tmp-> data;
-                tmp = tmp-> previousNode;
-            }
-        }
+    void pop() 
+    {
+        if (isEmpty()) return;
+        StackNode *tmp = top;
+        top = top-> previousNode;
+        delete tmp;
+        tmp = nullptr;
+        count--;
+    }
 
-        int size()
+    void display()
+    {
+        StackNode *tmp = top;
+        while (tmp != NULL)
         {
-            return count;
+            std::cout << tmp-> data;
+            tmp = tmp-> previousNode;
         }
+    }
 
-        
-        ~Stack_LinkedList()
-        {
-            StackNode *tmp = top;
-            while (tmp != NULL)
-            {
-                top = top-> previousNode;
-                delete tmp; 
-                tmp = top;
-            }
-        }
+    int size()
+    {
+        return count;
+    }
+
+    void clear() {
+    while (top != nullptr) {
+        StackNode *tmp = top;
+        top = top->previousNode;
+        delete tmp;
+    }
+    top = nullptr;
+    count = 0;
+    }
+    
+    ~Stack_LinkedList()
+    {
+        clear();
+    }
 };
 
 #endif

@@ -8,6 +8,11 @@ struct Node {
     int data;
     Node *NextNode;
     Node *PreviousNode;
+    Node(int data) {
+        this->data = data;
+        NextNode = nullptr;
+        PreviousNode = nullptr;
+    }
 };
 
 // LinkedList Class
@@ -33,6 +38,10 @@ class LinkedList {
     }
 
     public:
+
+    LinkedList(const LinkedList&) = delete;
+    LinkedList& operator=(const LinkedList&) = delete;
+    
     // constractor
     LinkedList()
     {
@@ -63,8 +72,7 @@ class LinkedList {
 
     void appendHeadData(int data)
     {
-        Node *newData = new Node;
-        newData-> data = data;
+        Node *newData = new Node(data);
 
         // first node 
         if (head == NULL)
@@ -90,8 +98,7 @@ class LinkedList {
         Node *dataPosition = search(data);
         if (dataPosition != NULL)
         {
-            Node *newData = new Node;
-            newData-> data = afterData;
+            Node *newData = new Node(afterData);
             newData-> PreviousNode = dataPosition;
             count++;
 
@@ -124,8 +131,7 @@ class LinkedList {
         Node *dataPosition = search(data);
         if (dataPosition != NULL)
         {
-            Node *newData = new Node;
-            newData-> data = beforeData;
+            Node *newData = new Node(beforeData);
             newData-> NextNode = dataPosition;
             count++;
 

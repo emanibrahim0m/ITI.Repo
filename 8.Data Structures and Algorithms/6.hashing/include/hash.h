@@ -19,31 +19,32 @@ class HashTable {
     int size = 2;
     Node** table;
 
-    int hashing(int key) {
+    int hashing(int key) const {
         return ((key % size) + size) % size;
     }
 
     public:
     
     HashTable(int size) {
-        this-> size = size;
+        if (size <= 0) this-> size = 2;
+        else this-> size = size;
         table = new Node* [size];
         for (int i = 0; i < size; i++) {
             table[i] = nullptr;
         }
     }
 
+    HashTable(const HashTable&) = delete; 
+    HashTable& operator=(const HashTable&) = delete;
+
     void insertData(int key) {
         int index = hashing(key);
-
         Node* newNode = new Node(key);
-        if (!table[index]) {table[index] = newNode; return;}
-
         newNode-> next = table[index];
         table[index] = newNode;
     }
 
-    bool searchData(int key) {
+    bool searchData(int key) const {
         int index = hashing(key);
 
         Node* tmp = table[index];
@@ -55,7 +56,7 @@ class HashTable {
         return false;
     }
 
-    void displayData()
+    void displayData() const
     {
         for (int i = 0; i < size; i++)
         {
@@ -70,18 +71,21 @@ class HashTable {
         }
     }
 
-    ~HashTable(){
+    void clear() {
+        if (!table) return;
         for (int i = 0; i < size; i++) {
             Node* tmp = table[i];
-            
-            while(tmp)
-            {
-                Node* del  = tmp;
+            while (tmp) {
+                Node* del = tmp;
                 tmp = tmp->next;
                 delete del;
             }
             table[i] = nullptr;
         }
+    }
+
+    ~HashTable() {
+        clear();
         delete[] table;
         table = nullptr;
     }
