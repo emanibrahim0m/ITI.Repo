@@ -1,108 +1,100 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* body {
-  background-color: lightgray;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-header, nav, main, footer {
-  overflow: hidden;
-}
-
-header {
-  padding: 25px;
-}
-
-.floatright {float: right;}
-.floatleft {float: left;}
-
-header img {
-  width: 60px;
-}
-
-header h1 {
+.floatLeft {
   float: left;
-  font-size: 40px;
-  line-height: 60px;
 }
 
-header > div:last-child {
+.floatRight {
   float: right;
-  padding-left: 20px;
-  line-height: 60px;
+}
+
+body {
+  width: 960px;
+  margin: 20px auto;
+}
+
+.head::after,
+nav ul::after,
+main::after,
+.side > div::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.head {
+  padding: 20px 30px;
+  img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.head p {
+  border-left: 1px solid #8c7f70;
+  padding: 15px 0 15px 25px;
+  margin-top: 2px;
 }
 
 nav {
-  background-color: lightblue;
+  background-color: brown;
 }
 
-nav ul {
+ul {
   list-style: none;
 }
 
-nav li {
-  float: left;
-}
-
-nav a {
+a {
   display: block;
-  padding: 14px 25px;
-  color: black;
+  color: white;
   text-decoration: none;
+  padding: 1rem 2rem;
 }
 
 main {
+  background-color: lightgray;
   padding: 25px;
 }
 
-main > div:nth-child(1) {
-  float: left;
+.mainImg {
+  width: 250px;
+}
+
+.text {
+  width: 400px;
+  padding: 0 1.5rem;
+}
+
+main > div:nth-child(2) p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.side {
   width: 28%;
-  margin-right: 3%;
 }
 
-main > div:nth-child(1) img {
-  width: 100%;
-  height: 340px;
+.sideHead {
+  background-color: brown;
+  padding: 1rem;
+  margin: 1rem 0;
 }
 
-main > div:nth-child(2) {
-  float: left;
-  width: 38%;
-}
-
-aside {
-  width: 28%;
-}
-
-aside h3 {
-  background-color: lightblue;
-  padding: 10px 15px;
-  margin-bottom: 15px;
-}
-
-aside img {
+.sideImg {
   width: 85px;
   height: 60px;
+  object-fit: cover;
 }
 
 footer {
-  background-color: lightblue;
+  background-color: brown;
+  color: white;
   text-align: center;
-} */
+  padding: 1rem;
+}
