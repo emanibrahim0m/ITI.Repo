@@ -1,0 +1,130 @@
+.mButton {
+    border: none; 
+    cursor: pointer;
+    padding: 0.8rem 2.5rem;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    border-radius: 0.5rem;
+    transition: 0.2s;
+}
+
+.mButton {
+    background-color: var(--button);
+}
+.sButton {
+    background-color: var(--bg-board);
+    border: 3px solid rgba(0, 0, 0, 0.08);
+}
+
+.mButton:hover {
+    transform: translateY(-3px);
+    background-color: var(--button-hover);
+}
+
+.stat {
+    border-radius: 100rem;
+    padding: 0.3rem 1.5rem;
+    text-align: center;
+}
+
+.numQ {
+    background-color: var(--Qnum);
+}
+.timer {
+    background-color: var(--score);
+}
+.score {
+    background-color: var(--timer);
+}
+
+.answerCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border: 3px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.answerCard input {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.answerCard:hover {
+    background-color: var(--Qnum);
+}
+
+.mainCard {
+    width: min(92%, 600px);
+    background-color: var(--bg-board);
+    border-radius: 1.5rem;
+    box-shadow:  0rem 0rem 0.5rem rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: var(--text-primary);
+}
+
+.cardHead {
+    background-color: var(--bg-head);
+    margin: -1.5rem -1.5rem 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    padding: 1.5rem;
+}
+
+.status, .cardFooter {
+    display: flex;
+    justify-content: space-between;
+    .right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+.heading {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.answerContainer, .contenthead {
+    display: flex;
+    flex-direction: column;
+}
+.answerContainer, .contenthead {
+    gap: 1rem;
+}
+
+.range {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.progressLabel {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+progress {
+    width: 100%;
+    height: 0.6rem;
+    border-radius: 100rem;
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--Qnum);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--bg-head);
+    border-radius: 100rem;
+}

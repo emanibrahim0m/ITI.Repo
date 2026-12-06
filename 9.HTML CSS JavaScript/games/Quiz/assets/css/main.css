@@ -1,0 +1,51 @@
+:root {
+    /*  Color Palette */
+  --bg-board: #FFFFFF;
+  --bg-head: #ce9df0;
+  
+  --button: #fa9bfc;
+  --button-hover: #f876fa;
+
+  --Qnum: #ebf2f6;
+  --timer: #e3f5ff;
+  --score: #faf3dd;
+
+  --text-primary: #24415F;
+  --text-secondary: #66849D;
+}
+
+/* General setting */
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url(../img/mainBackground.jpg);
+    background-size: cover; 
+    background-position: center;
+
+    line-height: 1.6; 
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    background-color: transparent;
+}
+
+p {
+    margin: 0 0 0 0;
+}

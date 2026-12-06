@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <title>Quiz</title>
+</head>
+<body>
+    <article class="mainCard">
+        <div class="cardHead">
+            <div>
+                <span class="cardHeadingS">Memory </span>
+                <span class="cardHeadingE">Match</span>
+            </div>
+            <p class="headText">Find all matching pair</p>
+        </div>
+
+        <div class="gameStatus">
+            <div class="statusCard moves"><p>Moves</p><p class="state">01</p></div>
+            <div class="statusCard timer"><p>Time</p><p class="state">00:00</p></div>
+            <div class="statusCard score"><p>Matched Pairs</p><p class="state">0/9</p></div>
+        </div>
+
+        <div class="cardsGrid">
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+            <div class="card">
+                <svg
+                    xmlns="http://w3.org"
+                    viewBox="0 0 100 100"
+                    width="56"
+                    height="56"
+                >
+                    <g transform="rotate(8 50 50)">
+                    <!-- Bubbly curved top hook -->
+                    <path
+                        d="M32 36 C32 20, 68 20, 68 38 C68 50, 50 51, 50 61"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <!-- Chunky round dot -->
+                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="cardFooter"><button class="resetButton">Reset</button></div>
+    </article>
+</body>
+</html>

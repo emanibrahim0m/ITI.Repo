@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+</head>
+<body>
+    <article class="mainCard">
+        <div class="cardHead">
+            <div class="heading">
+                <div class="mainimg">
+                    <svg
+                    xmlns="http://w3.org"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 256 256"
+                    >
+                    <path
+                        fill="currentColor"
+                        d="m239.2 97.4-45.3 39.2 13.6 58.3a14 14 0 0 1-20.8 15.2L128 179.4l-58.7 30.7a14 14 0 0 1-20.8-15.2l13.6-58.3-45.3-39.2a14 14 0 0 1 8-24.6l59.6-5 23.2-55a14 14 0 0 1 25.8 0l23.2 55 59.6 5a14 14 0 0 1 8 24.6Zm-27.9-12.5-59.6-5a6 6 0 0 1-5-3.6L128 31.8l-18.7 44.5a6 6 0 0 1-5 3.6l-59.6 5 45.3 39.2a6 6 0 0 1 1.9 5.9l-13.6 58.3 51.3-26.8a6 6 0 0 1 5.6 0l51.3 26.8-13.6-58.3a6 6 0 0 1 1.9-5.9Z"
+                    />
+                    </svg> 
+                </div>
+                <div class="mainheading">
+                    <h1>Knowledge Challenge</h1>
+                    <p>web basics</p>
+                </div>
+            </div>
+            
+            <div class="status">
+                <div class="left">
+                    <div class="stat numQ">Question 1 of 5</div>
+                </div>
+                <div class="right">
+                    <div class="stat timer">00:00 T</div>
+                    <div class="stat score">score 0</div>
+                </div>
+            </div>
+        </div>
+        <div class="cardContent">
+            <div class="contenthead">
+                <div class="range">
+                    <div class="progressLabel">
+                        <label for="progress">Progress</label>
+                        <span>20%</span>
+                    </div>
+                    <progress id="progress" value="1" max="5"></progress>
+                </div>
+                <h2 class="question">Question Lorem ipsum dolor sit.??</h2>
+            </div>
+            <form class="answerContainer">
+                <label class="answerCard">
+                    <span>Answer</span>
+                    <input type="radio" name="Answer" value="1">
+                </label>
+                <label class="answerCard">
+                    <span>Answer</span>
+                    <input type="radio" name="Answer" value="2">
+                </label>
+                <label class="answerCard">
+                    <span>Answer</span>
+                    <input type="radio" name="Answer" value="3">
+                </label>
+                <label class="answerCard">
+                    <span>Answer</span>
+                    <input type="radio" name="Answer" value="3">
+                </label>
+            </form>
+        </div>
+        <div class="cardFooter">
+            <button class="mButton">Submit Answer</button>
+            <button class="mButton sButton">Next Question</button>  
+        </div>
+    </article>
+</body>
+</html>

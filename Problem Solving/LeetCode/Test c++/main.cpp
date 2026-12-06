@@ -58,8 +58,8 @@ int* searchRange(int* nums, int numsSize, int target, int* returnSize) {
 
     return arr;
 }
-
-
+// test 1 
+/*
 int main()
 {
     int nums1[] = {5, 7, 7, 8, 8, 10};
@@ -84,4 +84,35 @@ int main()
     free(res3);
 
     return 0;
+}
+*/
+
+// test 2
+int main() {
+    // Write C++ code here
+    int numsSize = 4;
+    int nums[numsSize] = {1,2,2,3};
+    int rArr[] = {0,0};
+    
+    int min = 0;
+        cout << "min: " << min << endl;
+    int max = numsSize - 1;
+        cout << "max: " << max << endl;
+    
+    int mid = min + (max - min) /2;
+    
+    while(min < max)
+    {
+        cout << "mid: " << mid << endl;
+        if (nums[mid] == mid + 1) {
+            min = mid + 1;
+            mid = min + (max - min) /2;
+        mid = min + (max - min) /2;
+        }
+
+        else {
+            rArr[0] = mid;
+            rArr[1] = mid + 1;
+        }
+    }  
 }
